@@ -115,10 +115,151 @@ check_voting_eligibility()
 def calculate_dog_years():
     # Your control flow logic goes here
 
-    dog_age = input()
+    dog_age = int(input("Input a dog's age: "))
+    if dog_age <= 2:
+        print(f"The dog's age in dog years is {dog_age * 10}.")
+    elif dog_age > 2:
+        print(f"The dog's age in dog years is {(dog_age - 2) * 7 + 20}.")
+    else:
+        print("Invalid input.")
 
 # Call the function
 calculate_dog_years()
+
+# Exercise 4: Weather Advice
+#
+# Write a Python script named `weather_advice` that provides clothing advice based on weather conditions.
+#
+# Requirements:
+# - The script should prompt the user to enter if it is cold (yes/no).
+# - Then, ask if it is raining (yes/no).
+# - Use logical operators to determine clothing advice:
+#   - If it is cold AND raining, print "Wear a waterproof coat."
+#   - If it is cold BUT NOT raining, print "Wear a warm coat."
+#   - If it is NOT cold but raining, print "Carry an umbrella."
+#   - If it is NOT cold AND NOT raining, print "Wear light clothing."
+#
+# Hints:
+# - Use logical operators (`AND`, `OR`, `NOT`) in your if statements to handle multiple conditions.
+
+def weather_advice():
+    # Your control flow logic goes here
+    cold = input("Are you feeling cold? ")
+    rain = input("Is it raining? ")
+
+    is_cold = True if cold == "yes" or cold == "y" else False
+    
+    is_raining = True if rain == "yes" or rain == "y" else False
+
+    if is_cold and is_raining:
+        print("Wear a waterproof coat.")
+    elif is_cold and (not is_raining):
+        print("Wear a warm coat.")
+    elif (not is_cold) and is_raining:
+        print("Carry an umbrella.")
+    elif (not is_cold) and (not is_raining):
+        print("Wear light clothing.")
+    # else:
+    #     print("Invalid input.")
+
+# Call the function
+weather_advice()
+
+# Exercise 5: What's the Season?
+#
+# Write a Python function named `determine_season` that figures out the season based on the entered date.
+#
+# Requirements:
+# - The function should first prompt the user to enter the month (as three characters): "Enter the month of the year (Jan - Dec):"
+# - Then, the function should prompt the user to enter the day of the month: "Enter the day of the month:"
+# - Determine the current season based on the date:
+#      - Dec 21 - Mar 19: Winter
+#      - Mar 20 - Jun 20: Spring
+#      - Jun 21 - Sep 21: Summer
+#      - Sep 22 - Dec 20: Fall
+# - Print the season for the entered date in the format: "<Mmm> <dd> is in <season>."
+#
+# Hints:
+# - Use 'in' to check if a string is in a list or tuple.
+# - Adjust the season based on the day of the month when needed.
+# - Ensure to validate input formats and handle unexpected inputs gracefully.
+
+def determine_season():
+    # Your control flow logic goes here
+    month = input("Enter month (Jan - Dec): ")
+    months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    if month.isdigit() == True or month not in months:
+        return print("Invalid input.")
+
+    day = (input("Enter the day of the month: "))
+    days = range(1, 31)
+    if day.isdigit() == False or day not in days:
+        return print("Invalid input.")
+    
+    if month == "Feb":
+        # input("Is this a leap year? ")
+        if int(day) > 29:
+            return print("Invalid input.")
+
+    # season = ("Winter", "Spring", "Summer", "Fall")
+
+    if month in ("Jan", "Feb"): season = "Winter"
+    if month in ("Apr", "May"): season = "Spring"
+    if month in ("Jul", "Aug"): season = "Summer"
+    if month in ("Oct", "Nov"): season = "Fall"
+
+    if month == "Dec":
+        if day >= 21: season = "Winter"
+        else: season = "Fall"
+    elif month == "Mar":
+        if day >= 20: season = "Spring"
+        else: season = "Winter"
+    elif month == "Jun":
+        if day >= 21: season = "Summer"
+        else: season = "Spring"
+    elif month == "Sep":
+        if day >= 22: season = "Fall"
+        else: season = "Summer"
+    # if month == "Jun":
+    #     day >= 21: season = "Summer"
+    # else season = "Spring"
+    # if month == "Sep":
+    #     day >= 22: season = "Fall"
+    # else season = "Summer"
+
+    print(f"{month} {day} is in {season}.")
+
+    # (month == "Dec" or "Jan" or "Feb" or "Mar") and (day == 21-31)
+
+# Call the function
+determine_season()
+
+# Exercise 6: Number Guessing Game
+#
+# Write a Python function named `guess_number` that allows a user to guess a predetermined number within a range.
+#
+# Requirements:
+# - Set a fixed number as the target for guessing (e.g., 42).
+# - Prompt the user to guess a number within a range (e.g., 1 to 100).
+# - Allow the user to guess up to five times.
+# - After each guess, use conditional statements with AND, OR, and NOT to give the user hints like:
+#   - "Guess is too low" or "Guess is too high."
+#   - "Last chance!" when they are on their fifth guess.
+# - Print "Congratulations, you guessed correctly!" if they guess the number.
+# - Print "Sorry, you failed to guess the number in five attempts." if they do not succeed.
+#
+# Hints:
+# - Use a for loop with a range to limit guesses to five.
+# - Use logical AND, OR, and NOT to check conditions and provide appropriate feedback.
+
+def guess_number():
+    # Your control flow logic goes here
+
+# Call the function
+guess_number()
+
+
+
 
 
 
