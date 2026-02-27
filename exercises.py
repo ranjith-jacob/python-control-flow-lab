@@ -191,9 +191,9 @@ def determine_season():
     if month.isdigit() == True or month not in months:
         return print("Invalid input.")
 
-    day = (input("Enter the day of the month: "))
+    day = int(input("Enter the day of the month: "))
     days = range(1, 31)
-    if day.isdigit() == False or day not in days:
+    if day == False or day not in days:
         return print("Invalid input.")
     
     if month == "Feb":
@@ -252,11 +252,11 @@ determine_season()
 # - Use a for loop with a range to limit guesses to five.
 # - Use logical AND, OR, and NOT to check conditions and provide appropriate feedback.
 
-def guess_number():
+# def guess_number():
     # Your control flow logic goes here
 
 # Call the function
-guess_number()
+# guess_number()
 
 
 
